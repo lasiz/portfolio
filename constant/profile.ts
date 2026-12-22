@@ -26,12 +26,12 @@ export interface Profile {
 export const profile: Profile = {
   name: "Laziz Tojiboyev",
   alternateName: ["Laziz", "Lazizbek Tojiboyev"],
-  jobTitle: "Full-Stack Developer",
+  jobTitle: "Full-Stack AI Engineer",
   experienceSince: 2022,
   location: "Fergana, Uzbekistan",
   education: "Digital Economy, Fergana State Technical University",
-  // TODO: swap to the custom domain once it is live (301 from netlify).
-  siteUrl: "https://laziz-dev.netlify.app",
+  // Canonical URL. TODO: swap to the custom domain once it is live.
+  siteUrl: "https://lazizbekdev.github.io/portfolio",
   // CV lists dev.iproger@gmail.com; the old site used laziz.core@gmail.com.
   // TODO: confirm which address should be public.
   email: "dev.iproger@gmail.com",
@@ -50,13 +50,15 @@ export const profile: Profile = {
     "Chrome Extensions (Manifest V3)",
     "FastAPI",
     "WebAssembly",
+    "Machine Learning (face recognition)",
+    "AI-assisted development",
   ],
-  metaTitle: "Laziz Tojiboyev – Full-Stack Developer, React & Flutter",
+  metaTitle: "Laziz Tojiboyev – Full-Stack AI Engineer, React & Python",
   headline: "I ship web, mobile and browser products end to end.",
   shortDescription:
-    "Laziz Tojiboyev is a full-stack developer in Uzbekistan building web apps, Flutter mobile apps and Chrome extensions with React, SvelteKit, Node.js and FastAPI.",
+    "Full-stack AI engineer in Uzbekistan. Builds web apps, Flutter apps and Chrome extensions with React, Node.js and FastAPI, plus ML like face recognition.",
   aboutText: [
-    "I'm a full-stack developer who works across the whole product: interface, server, store listing. Since 2022 I've shipped a live learning platform, a Chrome extension with 1,000+ users and a Telegram bot with 840+ registered users.",
+    "I'm a full-stack AI engineer who works across the whole product: interface, server, store listing. Since 2022 I've shipped a live learning platform, a Chrome extension with 1,000+ users and a Telegram bot with 840+ registered users.",
     "I use AI tools (Claude Code, Cursor) for speed and keep review, architecture and debugging in my own hands.",
   ],
   lastUpdated: "2026-12-22",

@@ -42,7 +42,7 @@ export default function Hero() {
               {profile.headline}
             </p>
             <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-mute md:text-lg">
-              React, SvelteKit, Node.js, FastAPI and Flutter. A live learning platform, a Chrome extension and a Telegram bot, all shipped.
+              React, Node.js, FastAPI and Flutter, with ML in the stack: face recognition today, AI-assisted workflows every day. A learning platform, a Chrome extension and two Telegram products, shipped.
             </p>
           </div>
 

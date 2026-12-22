@@ -28,14 +28,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.siteUrl),
+  // Origin only: the sub-path comes from basePath (Pages) and would otherwise be doubled for generated assets.
+  metadataBase: new URL(new URL(profile.siteUrl).origin),
   title: profile.metaTitle,
   applicationName: profile.name,
   authors: [{ name: profile.name, url: profile.siteUrl }],
   creator: profile.name,
   description: profile.shortDescription,
   alternates: {
-    canonical: "/",
+    canonical: profile.siteUrl,
   },
   openGraph: {
     title: profile.metaTitle,
@@ -65,16 +66,16 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: `${profile.siteUrl}/favicon.ico`, sizes: "48x48" },
+      { url: `${profile.siteUrl}/icon.svg`, type: "image/svg+xml", sizes: "any" },
+      { url: `${profile.siteUrl}/favicon-32x32.png`, sizes: "32x32", type: "image/png" },
+      { url: `${profile.siteUrl}/favicon-16x16.png`, sizes: "16x16", type: "image/png" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: `${profile.siteUrl}/apple-touch-icon.png`, sizes: "180x180", type: "image/png" },
     ],
   },
-  manifest: "/site.webmanifest",
+  manifest: `${profile.siteUrl}/site.webmanifest`,
 };
 
 export default function RootLayout({
