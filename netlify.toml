@@ -1,0 +1,6 @@
+# The site now lives on GitHub Pages; send every Netlify visitor there.
+[[redirects]]
+  from = "/*"
+  to = "https://lazizbekdev.github.io/portfolio/:splat"
+  status = 301
+  force = true

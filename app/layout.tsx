@@ -45,11 +45,13 @@ export const metadata: Metadata = {
     siteName: profile.name,
     locale: "en_US",
     type: "profile",
+    images: [{ url: `${profile.siteUrl}/og-image.png`, width: 1200, height: 630, alt: `${profile.name} – ${profile.jobTitle}` }],
     firstName: "Laziz",
     lastName: "Tojiboyev",
   },
   twitter: {
     card: "summary_large_image",
+    images: [`${profile.siteUrl}/og-image.png`],
     title: profile.metaTitle,
     description: profile.shortDescription,
   },
