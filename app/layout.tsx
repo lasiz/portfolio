@@ -12,6 +12,7 @@ const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
   axes: ["wdth"],
+  adjustFontFallback: false,
   display: "swap",
 });
 const mono = JetBrains_Mono({
