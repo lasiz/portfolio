@@ -32,9 +32,7 @@ export const profile: Profile = {
   education: "Digital Economy, Fergana State Technical University",
   // Canonical URL. TODO: swap to the custom domain once it is live.
   siteUrl: "https://lazizbekdev.github.io/portfolio",
-  // CV lists dev.iproger@gmail.com; the old site used laziz.core@gmail.com.
-  // TODO: confirm which address should be public.
-  email: "dev.iproger@gmail.com",
+  email: "laziz.core@gmail.com",
   sameAs: {
     github: "https://github.com/lazizbekdev",
     linkedin: "https://www.linkedin.com/in/lazizbe/",
