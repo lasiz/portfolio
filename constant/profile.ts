@@ -13,54 +13,58 @@ export interface Profile {
     telegram: string;
   };
   knowsAbout: string[];
+  metaTitle: string;
+  headline: string;
   shortDescription: string;
-  aboutText: string;
-  lastUpdated: string; // Haqiqiy sana (har safar new Date() yozilmasligi uchun)
-  getExperienceYearsText: () => string;
+  aboutText: string[];
+  lastUpdated: string;
 }
 
+/**
+ * Single source of truth. Facts come from the CV (Laziz_Tojiboyev_CV.pdf).
+ */
 export const profile: Profile = {
-  // TODO: "Tojiboyev" yoki "Tojiboev", bittasini tanlayman, hamma joyda bir xil
   name: "Laziz Tojiboyev",
-  alternateName: [
-    "Laziz",
-    "Lasiz",
-    "Lazizbek",
-    "Lazizbek tojiboyev",
-    "Laziz tojiboev",
-  ],
-  jobTitle: "Full stack SI engineer",
+  alternateName: ["Laziz", "Lazizbek Tojiboyev"],
+  jobTitle: "Full-Stack Developer",
   experienceSince: 2022,
-  location: "Uzbekistan",
+  location: "Fergana, Uzbekistan",
   education: "Digital Economy, Fergana State Technical University",
-  // TODO: lazizbe.uz ishlasa shuni asosiy qilaman, netlify'dan 301 redirect
+  // TODO: swap to the custom domain once it is live (301 from netlify).
   siteUrl: "https://laziz-dev.netlify.app",
-  email: "laziz.core@gmail.com",
+  // CV lists dev.iproger@gmail.com; the old site used laziz.core@gmail.com.
+  // TODO: confirm which address should be public.
+  email: "dev.iproger@gmail.com",
   sameAs: {
     github: "https://github.com/lazizbekdev",
     linkedin: "https://www.linkedin.com/in/lazizbe/",
     telegram: "https://t.me/corefold",
   },
   knowsAbout: [
-    "Full Stack Development",
-    "Systems Integration",
+    "Full-Stack Development",
     "React",
-    "Next.js",
+    "SvelteKit",
     "TypeScript",
-    "JavaScript",
     "Node.js",
-    "Web Applications",
-    "Chrome Extensions",
-    "Frontend Architecture",
+    "Flutter",
+    "Chrome Extensions (Manifest V3)",
+    "FastAPI",
+    "WebAssembly",
   ],
+  metaTitle: "Laziz Tojiboyev – Full-Stack Developer, React & Flutter",
+  headline: "I ship web, mobile and browser products end to end.",
   shortDescription:
-    "Laziz Tojiboyev – Full stack SI engineer based in Uzbekistan. Building robust web applications, browser extensions, and integrations since 2022.",
-  aboutText:
-    "Full stack Systems Integration (SI) engineer with continuous experience since 2022. Focused on building high-performance web applications, browser extensions, and scalable system integrations. Graduated in Digital Economy from Fergana State Technical University.",
-  lastUpdated: "2026-10-28",
-  getExperienceYearsText: () => {
-    const years = Math.max(1, new Date().getFullYear() - 2022);
-    return `${years}+ years`;
-  },
+    "Laziz Tojiboyev is a full-stack developer in Uzbekistan building web apps, Flutter mobile apps and Chrome extensions with React, SvelteKit, Node.js and FastAPI.",
+  aboutText: [
+    "I'm a full-stack developer who works across the whole product: interface, server, store listing. Since 2022 I've shipped a live learning platform, a Chrome extension with 1,000+ users and a Telegram bot with 840+ registered users.",
+    "I use AI tools (Claude Code, Cursor) for speed and keep review, architecture and debugging in my own hands.",
+  ],
+  lastUpdated: "2026-12-22",
 };
 
+export const stats: { value: string; label: string }[] = [
+  { value: "1,000+", label: "QRSnip users" },
+  { value: "4.8", label: "Chrome Web Store rating" },
+  { value: "840+", label: "Telegram bot users" },
+  { value: "14", label: "Languages localized" },
+];

@@ -1,30 +1,54 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import type { Viewport } from "next";
 import { profile } from "@/constant/profile";
 import { projects } from "@/constant/projects";
-import Navbar from "@/components/Navbar";
+import Header from "@/components/Header";
+import RevealObserver from "@/components/RevealObserver";
 import Footer from "@/components/Footer";
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  axes: ["wdth"],
+  display: "swap",
+});
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#0b0b0a",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title: `${profile.name}, ${profile.jobTitle}`,
+  title: profile.metaTitle,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: profile.siteUrl }],
+  creator: profile.name,
   description: profile.shortDescription,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: `${profile.name}, ${profile.jobTitle}`,
+    title: profile.metaTitle,
     description: profile.shortDescription,
     url: profile.siteUrl,
     siteName: profile.name,
-    locale: "uz_UZ",
+    locale: "en_US",
     type: "profile",
     firstName: "Laziz",
     lastName: "Tojiboyev",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name}, ${profile.jobTitle}`,
+    title: profile.metaTitle,
     description: profile.shortDescription,
   },
   robots: {
@@ -40,8 +64,8 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
@@ -75,7 +99,8 @@ export default function RootLayout({
         ],
         address: {
           "@type": "PostalAddress",
-          addressCountry: profile.location,
+          addressLocality: "Fergana",
+          addressCountry: "UZ",
         },
         alumniOf: {
           "@type": "EducationalOrganization",
@@ -85,10 +110,10 @@ export default function RootLayout({
       },
       ...projects.map((project) => ({
         "@type": project.schemaType,
-        "@id": `${project.url}#item`,
+        "@id": `${profile.siteUrl}#${project.id}`,
         name: project.name,
-        url: project.url,
-        description: project.description,
+        ...((project.url ?? project.repo) && { url: project.url ?? project.repo }),
+        description: project.summary,
         ...(project.applicationCategory && {
           applicationCategory: project.applicationCategory,
         }),
@@ -106,17 +131,19 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans bg-[#0b0d10] text-[#e6edf3] min-h-screen antialiased flex flex-col justify-between selection:bg-blue-500/20 selection:text-blue-300">
-        <Navbar />
-        <main className="flex-1">{children}</main>
+      <body>
+        <Header />
+        <main>{children}</main>
         <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

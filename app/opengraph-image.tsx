@@ -1,16 +1,13 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/constant/profile";
 
-export const runtime = "edge";
-
 export const alt = `${profile.name} - ${profile.jobTitle}`;
-export const size = {
-  width: 1200,
-  height: 630,
-};
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
+  const name = profile.name.toUpperCase().replace(" ", "\n");
+  const base = { fontSize: 150, fontWeight: 900, letterSpacing: -6, lineHeight: 0.92, whiteSpace: "pre" } as const;
   return new ImageResponse(
     (
       <div
@@ -19,88 +16,27 @@ export default async function OpengraphImage() {
           width: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "flex-start",
           justifyContent: "space-between",
-          backgroundColor: "#0d0f12",
-          backgroundImage:
-            "radial-gradient(circle at 25px 25px, #1f242d 2%, transparent 0%), radial-gradient(circle at 75px 75px, #1f242d 2%, transparent 0%)",
-          backgroundSize: "100px 100px",
-          padding: "80px",
-          color: "#ffffff",
-          fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+          background: "#0b0b0a",
+          padding: "72px",
+          color: "#ecebe4",
+          fontFamily: "Helvetica, Arial, sans-serif",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-            backgroundColor: "#171b22",
-            padding: "8px 20px",
-            borderRadius: "9999px",
-            border: "1px solid #2d333b",
-          }}
-        >
-          <div
-            style={{
-              width: "10px",
-              height: "10px",
-              borderRadius: "50%",
-              backgroundColor: "#10b981",
-            }}
-          />
-          <span style={{ fontSize: 20, color: "#9ca3af", letterSpacing: "0.5px" }}>
-            {profile.location} • Since {profile.experienceSince}
-          </span>
+        <div style={{ display: "flex", fontSize: 22, letterSpacing: 4, color: "#8f8f86" }}>
+          {profile.location.toUpperCase()} · SINCE {profile.experienceSince}
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <h1
-            style={{
-              fontSize: 72,
-              fontWeight: 800,
-              margin: 0,
-              color: "#ffffff",
-              letterSpacing: "-2px",
-              lineHeight: 1.1,
-            }}
-          >
-            {profile.name}
-          </h1>
-          <p
-            style={{
-              fontSize: 34,
-              margin: 0,
-              color: "#38bdf8",
-              fontWeight: 600,
-            }}
-          >
-            {profile.jobTitle}
-          </p>
+        <div style={{ display: "flex", position: "relative", height: 300 }}>
+          <div style={{ ...base, position: "absolute", left: -6, top: 0, color: "#ff2d55", display: "flex" }}>{name}</div>
+          <div style={{ ...base, position: "absolute", left: 6, top: 0, color: "#00e5ff", display: "flex" }}>{name}</div>
+          <div style={{ ...base, position: "absolute", left: 0, top: 0, display: "flex" }}>{name}</div>
         </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            width: "100%",
-            borderTop: "1px solid #21262d",
-            paddingTop: "32px",
-          }}
-        >
-          <span style={{ fontSize: 24, color: "#8b949e" }}>
-            {profile.siteUrl.replace(/^https?:\/\//, "")}
-          </span>
-          <span style={{ fontSize: 24, color: "#8b949e" }}>
-            {profile.education.split(",")[0]}
-          </span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, fontWeight: 600 }}>
+          <span>{profile.jobTitle}</span>
+          <span style={{ color: "#8f8f86" }}>{profile.siteUrl.replace(/^https?:\/\//, "")}</span>
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   );
 }
-

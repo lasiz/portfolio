@@ -2,11 +2,170 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Motion language
+  - 200ms  feedback (hover, press)
+  - 600ms  entrances (reveal, text)
+  - 1100ms transitions (kinetic slide, overlay)
+  Curves: --ease-out for entrances, --ease-io for state changes.
+*/
 :root {
   color-scheme: dark;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --header: 4rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: #0b0d10;
-  color: #e6edf3;
+  background: #0b0b0a;
+  color: #ecebe4;
+  font-family: var(--font-display), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #ff2d55;
+  color: #0b0b0a;
+}
+
+:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 3px;
+}
+
+.pad {
+  padding-inline: var(--pad);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f8f86;
+}
+
+.display {
+  font-variation-settings: "wdth" 80;
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+/* underline that draws in on hover/focus, no hover-only information */
+.link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.4s var(--ease-out);
+}
+@media (hover: hover) {
+  .link-line:hover {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+}
+
+/* RGB split on hover for big interactive type */
+.rgb-hover {
+  transition: text-shadow 0.2s var(--ease-out);
+}
+@media (hover: hover) {
+  .rgb-hover:hover {
+    text-shadow: -0.04em 0 #ff2d55, 0.04em 0 #00e5ff;
+  }
+}
+
+/* Scroll reveals: only when JS runs, with a failsafe so content is never lost */
+@keyframes failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.js [data-reveal]:not(.in) {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  animation: failsafe 0.01s 3s forwards;
+}
+.js [data-reveal] {
+  transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+
+/* Hero line entrance (CSS only, never blocks content) */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em;
+  margin-block: -0.04em;
+}
+.line > span {
+  display: block;
+  animation: rise 1s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 80ms);
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+.fade-in {
+  animation: fade 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 200ms);
+}
+
+/* Projects: without JS every case study is shown in full */
+.js .proj-fig {
+  display: none;
+}
+.js .proj[data-active="false"] {
+  display: none;
+}
+.proj-stage {
+  display: none;
+}
+.js .proj-stage {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js [data-reveal]:not(.in) {
+    opacity: 1;
+    transform: none;
+  }
 }

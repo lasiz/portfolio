@@ -1,178 +1,169 @@
-import React from "react";
-import { profile } from "@/constant/profile";
+import Hero from "@/components/Hero";
+import Projects from "@/components/Projects";
+import { base } from "@/lib/base";
+import CountUp from "@/components/CountUp";
+import { profile, stats } from "@/constant/profile";
 import { projects } from "@/constant/projects";
+import { experience, skills } from "@/constant/experience";
+
+const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
+
+function SectionHead({ no, title }: { no: string; title: string }) {
+  return (
+    <div className="mb-10 flex items-end justify-between border-b border-line pb-4 md:mb-16" data-reveal>
+      <h2 className="display text-[clamp(2.4rem,9vw,6rem)]">{title}</h2>
+      <span className="label pb-1">({no})</span>
+    </div>
+  );
+}
 
 export default function Home() {
-  const experienceYears = profile.getExperienceYearsText();
-
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12 md:py-20 space-y-20">
-      {/* Hero / Bosh qism */}
-      <section className="space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[#161b22] text-[#7ee787] border border-[#238636]/40">
-          <span className="w-2 h-2 rounded-full bg-[#3fb950] animate-pulse" />
-          <span>{profile.location} • Ishga tayyor</span>
-        </div>
+    <>
+      <Hero />
 
-        <div className="space-y-2">
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-            {profile.name}
-          </h1>
-          <p className="text-xl sm:text-2xl font-medium text-[#38bdf8]">
-            {profile.jobTitle}
+      <section id="work" className="wrap py-24 md:py-40">
+        <SectionHead no="01" title="Selected work" />
+        <div data-reveal>
+          <Projects projects={projects} />
+        </div>
+      </section>
+
+      <section id="about" className="wrap py-24 md:py-40">
+        <SectionHead no="02" title="About" />
+        <div className="grid gap-12 lg:grid-cols-12">
+          <p data-reveal className="text-[clamp(1.6rem,5.4vw,3.2rem)] font-medium leading-[1.08] tracking-tight lg:col-span-8">
+            {profile.aboutText[0]}
           </p>
-        </div>
-
-        <p className="text-base sm:text-lg text-[#8b949e] leading-relaxed max-w-2xl">
-          {profile.shortDescription}
-        </p>
-
-        <div className="flex flex-wrap gap-3 pt-2 text-sm">
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-black font-semibold hover:bg-gray-200 transition-colors"
-          >
-            Email yuborish
-          </a>
-          <a
-            href={profile.sameAs.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#21262d] text-white hover:bg-[#30363d] border border-[#30363d] transition-colors"
-          >
-            Telegram
-          </a>
-          <a
-            href={profile.sameAs.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#21262d] text-white hover:bg-[#30363d] border border-[#30363d] transition-colors"
-          >
-            GitHub
-          </a>
-          <a
-            href={profile.sameAs.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#21262d] text-white hover:bg-[#30363d] border border-[#30363d] transition-colors"
-          >
-            LinkedIn
-          </a>
-        </div>
-      </section>
-
-      {/* Haqida va Tajriba */}
-      <section id="about" className="space-y-8 scroll-mt-24">
-        <div className="border-b border-[#21262d] pb-3">
-          <h2 className="text-2xl font-bold text-white tracking-tight">Haqida</h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="md:col-span-2 space-y-4 text-[#c9d1d9] leading-relaxed">
-            <p>{profile.aboutText}</p>
-            <p className="text-sm text-[#8b949e]">
-              Dasturlash va tizimlar integratsiyasi sohasida {profile.experienceSince} yildan buyon faoliyat yuritib kelmoqdaman (tajriba: {experienceYears}).
+          <div className="space-y-10 lg:col-span-4">
+            <p data-reveal className="leading-relaxed text-mute">
+              {profile.aboutText[1]}
             </p>
-          </div>
-
-          <div className="space-y-4 rounded-xl border border-[#21262d] bg-[#12161c] p-5 h-fit">
-            <div>
-              <h3 className="text-xs uppercase tracking-wider text-[#8b949e] font-semibold mb-1">
-                Ta&apos;lim
-              </h3>
-              <p className="text-sm font-medium text-white">{profile.education}</p>
-            </div>
-            <div>
-              <h3 className="text-xs uppercase tracking-wider text-[#8b949e] font-semibold mb-1">
-                Joylashuv
-              </h3>
-              <p className="text-sm font-medium text-white">{profile.location}</p>
-            </div>
-            <div>
-              <h3 className="text-xs uppercase tracking-wider text-[#8b949e] font-semibold mb-1">
-                Tajriba
-              </h3>
-              <p className="text-sm font-medium text-white">
-                Since {profile.experienceSince} ({experienceYears})
-              </p>
-            </div>
+            <dl className="space-y-4 border-t border-line pt-6 text-sm" data-reveal style={d(1)}>
+              <div className="grid grid-cols-[6rem_1fr] gap-2">
+                <dt className="label pt-0.5">Based</dt>
+                <dd>{profile.location}</dd>
+              </div>
+              <div className="grid grid-cols-[6rem_1fr] gap-2">
+                <dt className="label pt-0.5">Studying</dt>
+                <dd>{profile.education}</dd>
+              </div>
+              <div className="grid grid-cols-[6rem_1fr] gap-2">
+                <dt className="label pt-0.5">Certified</dt>
+                <dd>
+                  Meta Front-End Developer Specialization (2024)
+                  <br />
+                  freeCodeCamp Responsive Web Design (2023)
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
 
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-[#8b949e] mb-3">
-            Asosiy yo&apos;nalishlar va texnologiyalar
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {profile.knowsAbout.map((skill) => (
-              <span
-                key={skill}
-                className="text-xs text-[#c9d1d9] bg-[#161b22] px-3 py-1.5 rounded-md border border-[#30363d] hover:border-[#8b949e] transition-colors"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
+        <dl className="mt-16 grid grid-cols-2 border-t border-line md:mt-24 md:grid-cols-4">
+          {stats.map((s, i) => (
+            <div key={s.label} data-reveal style={d(i)} className="border-b border-line py-6 pr-4 md:border-b-0 md:py-8">
+              <dt className="label order-2 mt-2">{s.label}</dt>
+              <dd className="display text-[clamp(2.4rem,9vw,5rem)]">
+                <CountUp value={s.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* Loyihalar */}
-      <section id="projects" className="space-y-8 scroll-mt-24">
-        <div className="border-b border-[#21262d] pb-3 flex items-baseline justify-between">
-          <h2 className="text-2xl font-bold text-white tracking-tight">Loyihalar</h2>
-          <span className="text-xs text-[#8b949e] font-mono">
-            Jami: {projects.length} ta
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5">
-          {projects.map((project) => (
-            <article
-              key={project.id}
-              className="group rounded-xl border border-[#21262d] bg-[#12161c] p-6 hover:border-[#38bdf8]/40 hover:bg-[#161c24] transition duration-200"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                <h3 className="text-xl font-semibold text-white group-hover:text-sky-400 transition-colors">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 focus:outline-none focus:underline"
-                  >
-                    {project.name}
-                    <span className="text-sm text-[#8b949e] group-hover:text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                      ↗
-                    </span>
-                  </a>
-                </h3>
-                <span className="text-xs font-mono text-[#8b949e] bg-[#21262d] px-2.5 py-1 rounded-md w-fit border border-[#30363d]">
-                  {project.role}
-                </span>
-              </div>
-
-              <p className="text-sm text-[#c9d1d9] leading-relaxed mb-4">
-                {project.description}
+      <section id="experience" className="wrap py-24 md:py-40">
+        <SectionHead no="03" title="Experience" />
+        <ol>
+          {experience.map((j, i) => (
+            <li key={j.role} data-reveal style={d(i)} className="grid gap-4 border-b border-line py-10 first:pt-0 md:grid-cols-12 md:gap-8">
+              <p className="label md:col-span-3">
+                {j.period}
+                {j.place && <span className="block pt-1">{j.place}</span>}
               </p>
+              <div className="md:col-span-9">
+                <h3 className="text-[clamp(1.6rem,4.4vw,2.8rem)] font-semibold leading-[1.05] tracking-tight">{j.role}</h3>
+                <p className="mt-1 text-mute">{j.org}</p>
+                <ul className="mt-6 max-w-[62ch] space-y-3 leading-snug">
+                  {j.points.map((p) => (
+                    <li key={p} className="flex gap-3">
+                      <span aria-hidden="true" className="text-signal">
+                        +
+                      </span>
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-              <div className="flex flex-wrap items-center gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs text-[#8b949e] bg-[#1c2128] px-2 py-0.5 rounded border border-[#30363d]"
-                  >
-                    {tag}
+      <section id="stack" className="wrap py-24 md:py-40">
+        <SectionHead no="04" title="Stack" />
+        <dl>
+          {skills.map((g, i) => (
+            <div key={g.group} data-reveal style={d(i)} className="grid gap-3 border-b border-line py-6 first:pt-0 md:grid-cols-12 md:gap-8 md:py-8">
+              <dt className="label md:col-span-3 md:pt-3">{g.group}</dt>
+              <dd className="text-[clamp(1.5rem,5vw,3.2rem)] font-medium leading-[1.1] tracking-tight md:col-span-9">
+                {g.items.map((it, j) => (
+                  <span key={it}>
+                    {it}
+                    {j < g.items.length - 1 && (
+                      <span aria-hidden="true" className="px-[0.35em] text-signal">
+                        /
+                      </span>
+                    )}
+                    {j < g.items.length - 1 && <span className="sr-only">, </span>}{" "}
                   </span>
                 ))}
-                {project.inLanguage && (
-                  <span className="text-xs text-[#58a6ff] bg-[#388bfd1a] px-2 py-0.5 rounded border border-[#388bfd33]">
-                    Tillari: {project.inLanguage.join(", ")}
-                  </span>
-                )}
-              </div>
-            </article>
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </section>
-    </div>
+
+      <section id="contact" className="wrap pb-24 pt-24 md:pb-40 md:pt-40">
+        <SectionHead no="05" title="Contact" />
+        <p data-reveal className="label mb-6">
+          Got a product to ship?
+        </p>
+        <a
+          data-reveal
+          href={`mailto:${profile.email}`}
+          className="rgb-hover display block break-words text-[clamp(2.4rem,17vw,11rem)] [overflow-wrap:anywhere]"
+        >
+          Let&rsquo;s build
+          <br />
+          it together<span className="text-signal">.</span>
+        </a>
+        <p data-reveal style={d(1)} className="mt-8 text-lg text-mute">
+          {profile.email}
+        </p>
+
+        <ul data-reveal style={d(2)} className="mt-14 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Telegram", profile.sameAs.telegram, "@corefold"],
+            ["GitHub", profile.sameAs.github, "lazizbekdev"],
+            ["LinkedIn", profile.sameAs.linkedin, "in/lazizbe"],
+            ["Résumé", `${base}/Laziz_Tojiboyev_CV.pdf`, "Download PDF"],
+          ].map(([l, h, t]) => (
+            <li key={l} className="border-b border-line lg:border-b-0 lg:border-r lg:last:border-r-0">
+              <a href={h} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between px-0 py-6 sm:px-6 sm:first:pl-0">
+                <span>
+                  <span className="label block">{l}</span>
+                  <span className="mt-1 block text-lg font-medium">{t}</span>
+                </span>
+                <span aria-hidden="true" className="text-xl transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                  ↗
+                </span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }
